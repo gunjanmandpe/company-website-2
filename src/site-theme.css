@@ -166,25 +166,34 @@ section,
     height: 100svh !important;
     padding: 0 0 2.5rem !important;
   }
-  /* Transparent header when at the top (over hero video) */
+  /* White header when at the top */
   .site-header.home-page-header {
-    background: transparent !important;
+    background: #ffffff !important;
     border: none !important;
-    box-shadow: none !important;
-    padding-top: 1.5rem !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1) !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
     transition: all 0.3s ease;
+  }
+  
+  .site-header.home-page-header .nav-container {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
   }
   
   /* White header when scrolled past hero */
   .site-header.home-page-header.hero-past {
     background: #ffffff !important;
     padding-top: 0 !important;
+    padding-bottom: 0 !important;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
   }
   
-  /* Larger logo only when at the top */
-  .site-header.home-page-header:not(.hero-past) .brand-logo {
-    height: 140px !important;
+  /* Normal logo when at the top */
+  .site-header.home-page-header .brand-logo {
+    height: 110px !important;
+    padding-top: 12px !important;
+    padding-bottom: 6px !important;
     transition: height 0.3s ease;
   }
   
@@ -1387,5 +1396,172 @@ section,
 
   .sitename {
     font-size: 1.05rem;
+  }
+}
+/* Custom White Hero with Laptop Animation */
+.hero-custom-white {
+  background: linear-gradient(135deg, var(--plutus-accent-soft), var(--plutus-accent-soft-2));
+  padding: 120px 0;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  overflow: visible;
+}
+
+.hero-text-col {
+  padding-right: 30px;
+  z-index: 2;
+}
+
+.hero-main-title {
+  font-size: 4rem;
+  font-weight: 800;
+  color: #000;
+  line-height: 1.1;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  font-family: 'Inter', sans-serif;
+}
+
+.hero-sub-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.hero-desc {
+  font-size: 1.2rem;
+  color: #000;
+  margin-bottom: 30px;
+  font-weight: 500;
+}
+
+.btn-explore {
+  display: inline-block;
+  padding: 14px 35px;
+  background-color: #fff;
+  color: var(--plutus-accent, #1B4F9C);
+  border: 2px solid var(--plutus-accent, #1B4F9C);
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.btn-explore:hover {
+  background: linear-gradient(90deg, var(--plutus-accent), var(--plutus-accent-2));
+  color: #fff;
+  border-color: transparent;
+}
+
+/* Laptop Animation */
+.laptop-anim-container {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+  z-index: 1;
+}
+
+@keyframes slideFlipIn {
+  0% { transform: perspective(1000px) rotateY(90deg); opacity: 0; }
+  100% { transform: perspective(1000px) rotateY(0deg); opacity: 1; }
+}
+
+.laptop-base {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+}
+
+.floating-app {
+  position: absolute;
+  border-radius: 10px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  z-index: 3;
+}
+
+.app-1 {
+  width: 80px;
+  top: 15%;
+  left: 10%;
+  animation: sndkMove 5s linear infinite alternate;
+  animation-delay: 0.5s;
+}
+
+.app-2 {
+  width: 90px;
+  bottom: 10%;
+  right: 10%;
+  animation: sndkMove 5s linear infinite alternate;
+  animation-delay: 1s;
+}
+
+.app-3 {
+  width: 70px;
+  top: 45%;
+  left: 40%;
+  animation: sndkMove 5s linear infinite alternate;
+  animation-delay: 1.5s;
+}
+
+.app-4 {
+  width: 75px;
+  top: 20%;
+  right: 20%;
+  animation: sndkMove 5s linear infinite alternate;
+  animation-delay: 2s;
+}
+
+@keyframes sndkMove {
+  from { transform: translateX(0px); }
+  to { transform: translateX(-80px); }
+}
+
+@media (max-width: 991px) {
+  .hero-text-col {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-right: 15px;
+  }
+  .hero-custom-white {
+    padding: 60px 0 10px;
+    min-height: auto;
+  }
+  .full-slide-flip {
+    animation: slideFlipIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-custom-white {
+    padding: 50px 0 0px;
+    min-height: auto;
+  }
+  .hero-main-title {
+    font-size: 2.8rem;
+  }
+  .hero-sub-title {
+    font-size: 1.5rem;
+  }
+  .laptop-anim-container {
+    margin-top: 20px;
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .app-1 { width: 50px; left: -5%; }
+  .app-2 { width: 60px; left: 10%; bottom: 0%; }
+  .app-3 { width: 45px; right: -5%; }
+  .app-4 { width: 55px; top: 10%; right: 10%; }
+  
+  @keyframes sndkMove {
+    from { transform: translateX(0px); }
+    to { transform: translateX(-35px); }
   }
 }
