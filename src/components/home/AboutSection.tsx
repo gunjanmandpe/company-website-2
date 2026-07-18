@@ -9,7 +9,7 @@ export default function AboutSection() {
     <section id="about" className="about section dg-about-section">
       <div className="container" data-aos="fade-up">
         <div className="row align-items-center gy-5">
-          <div className="col-lg-6">
+          <div className="col-lg-6 order-2 order-lg-1">
             <div className="dg-about-media" data-aos="zoom-in" data-aos-delay="100">
               <div className="dg-about-img-wrap">
                 <Image src="/about-03.png" alt="About Plutus" width={800} height={800} className="dg-about-img d-none d-md-block" style={{ objectPosition: 'center bottom', transform: 'scale(1.05)', width: '100%', height: 'auto' }} />
@@ -18,7 +18,7 @@ export default function AboutSection() {
             </div>
           </div>
 
-          <div className="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+          <div className="col-lg-6 order-1 order-lg-2" data-aos="fade-up" data-aos-delay="200">
             <div className="dg-about-content">
               <span className="dg-about-pill">
                 <i className="bi bi-info-circle-fill me-2"></i> About Us
